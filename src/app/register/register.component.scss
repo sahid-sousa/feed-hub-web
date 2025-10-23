@@ -1,0 +1,42 @@
+.register-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  background: linear-gradient(
+      180deg,
+      #1A73E8 0%,
+      #4285F4 70%,
+      #6699CC 100%
+  ) !important;
+}
+
+.register-card {
+  max-width: 400px;
+  width: 90%;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.register-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.full-width-input {
+  width: 100%;
+}
+
+.register-button {
+  margin-top: 20px;
+  background-color: #0047AB !important;
+  color: #f5f5f5 !important;
+  height: 40px;
+}
+
+.cadastro-button {
+  margin-top: 20px;
+  background-color: #f5f5f5 !important;
+  color: #0047AB !important;
+  height: 40px;
+}

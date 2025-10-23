@@ -1,0 +1,38 @@
+.show-feedback-card {
+  padding: 10px;
+}
+.show-feedback-card .show-feedback-card-content {
+  padding: 0;
+  margin: 5px 0 20px 0;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.show-feedback-form-container {
+  display: flex;
+  align-items: center;
+  gap: 16px
+}
+
+.edit-feedback-button {
+  margin-top: 20px;
+  background-color:  #0047AB !important;
+  color: #f5f5f5 !important;
+  height: 40px;
+}
+
+.full-width-input {
+  width: 100%;
+}
+
+.full-width-input-button {
+  width: 70%;
+}
+
+.no-resize-textarea {
+  resize: none;
+}
+
+#createForm {
+  text-align: center;
+}

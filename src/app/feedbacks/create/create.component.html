@@ -1,0 +1,54 @@
+<mat-card class="create-feedback-card" appearance="outlined">
+  <mat-card-content class="create-feedback-card-content">
+    New Feedback
+  </mat-card-content>
+
+  <form [formGroup]="createForm" (ngSubmit)="create()" id="createForm">
+    <div class="create-form-container">
+      <mat-form-field class="full-width-input" appearance="outline">
+        <mat-label>Title</mat-label>
+        <input matInput formControlName="title">
+      </mat-form-field>
+      <mat-error *ngIf="isInvalidField('title')">
+        <small>Required field</small>
+      </mat-error>
+    </div>
+    <div class="create-form-container">
+      <mat-form-field class="full-width-input" appearance="outline">
+        <mat-label>Description</mat-label>
+        <textarea
+          rows="5"
+          matInput
+          placeholder="Write the description here..."
+          formControlName="description"
+          class="no-resize-textarea"
+        >
+        </textarea>
+      </mat-form-field>
+      <mat-error *ngIf="isInvalidField('description')">
+        <small>Required field</small>
+      </mat-error>
+    </div>
+    <div class="create-form-container">
+      <mat-form-field class="full-width-input" appearance="outline">
+        <mat-label>Category</mat-label>
+        <mat-select formControlName="category">
+          <mat-option value="">Select a category</mat-option>
+          <mat-option value="BUG">Bug</mat-option>
+          <mat-option value="SUGGESTION">Suggestion</mat-option>
+          <mat-option value="QUESTION">Question</mat-option>
+          <mat-option value="OTHER">Other</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-error *ngIf="isInvalidField('category')">
+        <small>Required field</small>
+      </mat-error>
+    </div>
+    <button mat-raised-button
+            type="submit"
+            class="create-feedback-button full-width-input-button">
+      Create your feedback
+    </button>
+  </form>
+
+</mat-card>

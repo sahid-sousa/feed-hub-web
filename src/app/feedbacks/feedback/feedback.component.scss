@@ -1,0 +1,42 @@
+.feedback-card {
+  padding: 10px;
+}
+.feedback-card .feedback-card-content {
+  padding: 0;
+  margin: 5px 0 20px 0;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.search-form-container {
+  display: flex;
+  align-items: center;
+  gap: 16px
+}
+
+.search-form-container mat-form-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-form-container button {
+  height: 56px;
+  padding: 24px;
+  border-radius: 4px;
+  display: flex;
+  margin-bottom: 20px;
+  align-items: center;
+  font-weight: 500;
+  background-color: var(--primary-color, #1976d2);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.search-form-container button:hover {
+  background-color: var(--primary-color-hover, #1565c0);
+}
+table {
+  width: 100%;
+}

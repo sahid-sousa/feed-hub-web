@@ -1,0 +1,87 @@
+<mat-toolbar color="primary" class="app-header">
+  <button mat-icon-button (click)="toggleSidenav()">
+    <mat-icon>{{ isSidenavOpen ? 'close' : 'menu' }}</mat-icon>
+  </button>
+
+  <span class="app-title">Feedhub</span>
+
+  <span class="spacer"></span>
+
+  <button mat-icon-button [matMenuTriggerFor]="perfilMenu">
+    <mat-icon>person</mat-icon>
+  </button>
+</mat-toolbar>
+
+<mat-menu #perfilMenu="matMenu">
+  <button mat-menu-item>
+    <mat-icon>account_circle</mat-icon>
+    <span>Meu Perfil</span>
+  </button>
+  <button mat-menu-item (click)="logout()">
+    <mat-icon>exit_to_app</mat-icon>
+    <span>Sair</span>
+  </button>
+</mat-menu>
+
+<mat-sidenav-container class="app-sidenav-container">
+  <mat-sidenav #sidenav mode="side" opened class="app-sidenav">
+    <mat-accordion class="custom-accordion">
+
+      <!-- Início -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <mat-icon>home</mat-icon>
+            <span class="white-text-span">Dashboard</span>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <mat-action-list>
+          <a mat-list-item routerLink="/pages">
+            <span class="white-text-span">Home</span>
+          </a>
+        </mat-action-list>
+      </mat-expansion-panel>
+
+      <!-- Feedbacks -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <mat-icon>dashboard</mat-icon>
+            <span class="white-text-span">Feedbacks</span>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <mat-action-list>
+          <a mat-list-item routerLink="/pages/feedbacks">
+            <span class="white-text-span">My Feedbacks</span>
+          </a>
+          <a mat-list-item routerLink="/pages/feedbacks/create">
+            <span class="white-text-span">New Feedback</span>
+          </a>
+        </mat-action-list>
+      </mat-expansion-panel>
+
+      <!-- Configurações -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <mat-icon>settings</mat-icon>
+            <span class="white-text-span">Configurações</span>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <mat-action-list>
+          <a mat-list-item href="#">
+            <span class="white-text-span">Ajustes</span>
+          </a>
+        </mat-action-list>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="app-content">
+      <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
+<mat-toolbar class="app-footer">
+  <span>© {{ currentYear }} - Feedhub</span>
+</mat-toolbar>

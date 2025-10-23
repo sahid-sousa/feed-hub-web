@@ -1,0 +1,112 @@
+<div class="register-wrapper">
+
+  <mat-card class="register-card">
+    <mat-card-header class="register-header">
+      <mat-card-title>Register</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form id="registerForm" [formGroup]="fieldsForm" (ngSubmit)="register()">
+
+        <mat-form-field appearance="outline" class="full-width-input">
+          <mat-label>Name</mat-label>
+          <input matInput
+                 placeholder="Enter your name"
+                 required
+                 id="name"
+                 name="name"
+                 formControlName="name"
+          >
+          <mat-icon matSuffix>person</mat-icon>
+        </mat-form-field>
+        <mat-error *ngIf="isInvalidField('name')">
+          <small>Required field</small>
+        </mat-error>
+
+        <mat-form-field appearance="outline" class="full-width-input">
+          <mat-label>Username</mat-label>
+          <input matInput
+                 placeholder="Enter your username"
+                 required
+                 id="username"
+                 name="username"
+                 formControlName="username"
+          >
+          <mat-icon matSuffix>person</mat-icon>
+        </mat-form-field>
+        <mat-error *ngIf="isInvalidField('username')">
+          <small>Required field</small>
+        </mat-error>
+
+        <mat-form-field appearance="outline" class="full-width-input">
+          <mat-label>Email</mat-label>
+          <input matInput
+                 placeholder="Enter your enail"
+                 required
+                 id="email"
+                 name="email"
+                 formControlName="email"
+          >
+          <mat-icon matSuffix>person</mat-icon>
+        </mat-form-field>
+        <mat-error *ngIf="isInvalidField('email')">
+          <small>Required field</small>
+        </mat-error>
+
+        <mat-form-field appearance="outline" class="full-width-input">
+          <mat-label>Password</mat-label>
+          <input matInput
+                 type="password"
+                 placeholder="Enter your password"
+                 required
+                 id="password"
+                 name="password"
+                 formControlName="password"
+          >
+          <mat-icon matSuffix>lock</mat-icon>
+        </mat-form-field>
+        <mat-error *ngIf="isInvalidField('password')">
+          <small>Required field</small>
+        </mat-error>
+
+        <mat-form-field appearance="outline" class="full-width-input">
+          <mat-label>Reapeat Password</mat-label>
+          <input matInput
+                 type="password"
+                 placeholder="Reapeat your password"
+                 required
+                 id="rpassword"
+                 name="rpassword"
+                 formControlName="rpassword"
+          >
+          <mat-icon matSuffix>lock</mat-icon>
+        </mat-form-field>
+        <mat-error *ngIf="isInvalidField('rpassword')">
+          <small>Required field</small>
+        </mat-error>
+
+        <mat-error *ngIf="isDifferentPassword()">
+          Passwords don't match.
+        </mat-error>
+
+        <button mat-raised-button
+                type="submit"
+                class="register-button full-width-input">
+          Create your account
+        </button>
+
+        <button mat-raised-button
+                type="button"
+                class="cadastro-button full-width-input"
+                [routerLink]="['/']"
+        >
+          Login to your account
+        </button>
+
+
+      </form>
+    </mat-card-content>
+
+  </mat-card>
+
+</div>
